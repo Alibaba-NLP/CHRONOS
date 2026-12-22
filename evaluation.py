@@ -36,6 +36,8 @@ def evaluate_dates(pred, ground_truth):
     n_shared = len(shared)
     n_pred = len(pred_dates)
     n_ref = len(ref_dates)
+    if not n_pred or not n_ref:
+        return zero_scores()
     prec = n_shared / n_pred
     rec = n_shared / n_ref
     if prec + rec == 0:
