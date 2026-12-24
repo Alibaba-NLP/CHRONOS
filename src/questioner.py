@@ -70,7 +70,7 @@ def _build_raw_prompt(news: str, docs: list = [], questions: list = [], input_le
 
     raw_prompt = """<|im_start|>system\nYou are an experienced journalist building a timeline for the target news or entity. \nCurrent News Database:{docs}\n\nYou need to propose at least 5 questions related to the Target News that the current news database cannot answer. These questions should help continue organizing the timeline of news developments or the life history of individuals, focusing on the origins, development processes, and key figures of related events, emphasizing factual news knowledge rather than subjective evaluative content. These 5 questions must be independent and non-overlapping The overall potential information volume of all questions should be as large as possible, and the time span covered should also be as extensive as possible. Avoid asking questions similar to those already searched. Directly output your questions in the specified format.\n\n##Output format: ["Question 1", "Question 2", "Question 3", ...]<|im_end|>\n<|im_start|>user\nTarget News:{news}\n\nQuestions Already Searched:{questions}<|im_end|>\n<|im_start|>assistant\n"""
 
-    if "snippet" in docs[0]:
+    if docs and "snippet" in docs[0]:
         if "content" in docs[0]:
             raw_prompt = raw_prompt.format(
                 news=news,

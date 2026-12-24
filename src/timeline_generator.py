@@ -3,6 +3,8 @@ from .model import query_model
 import re
 
 def generate_timeline(model: str, news: str, docs: list):
+    if not docs:
+        return []
     input_length = 15000
     raw_prompt = _build_raw_prompt(news, docs, input_length=input_length)
     try:
