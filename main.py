@@ -59,7 +59,7 @@ def generate(input_text, model, num_dates=9999, search_engine='bing', n_max_quer
 
             news_timeline = []
             gen_cnt = 0
-            while not news_timeline:
+            while doc_list_all and not news_timeline:
                 news_timeline = generate_timeline(model=model, news=input_text, docs=doc_list_all)    # generate timeline
                 print(news_timeline)
                 if not news_timeline:
@@ -152,7 +152,7 @@ def generate(input_text, model, num_dates=9999, search_engine='bing', n_max_quer
                 news_timeline = []
                 gen_cnt = 0
                 tic = time.time()
-                while not news_timeline:
+                while doc_list_curr_iter and not news_timeline:
                     news_timeline = generate_timeline(model=model, news=input_text, docs=doc_list_curr_iter)    # generate timeline
                     print(news_timeline)
                     if not news_timeline:
