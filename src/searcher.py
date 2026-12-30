@@ -68,17 +68,23 @@ def bing_format_results(search_results: List[Dict[str, str]]):
 def _rearrange_and_dedup(doc_lists: List[List[Dict[str, str]]]) -> List[Dict[str, str]]:
     doc_list = []
     snippet_set = set()
+    urls_without_snippets = set()
     # print([len(i) for i in doc_lists])
     for i in range(50):
         for ds in doc_lists:
             if i < len(ds):
-                if 'snippet' in ds[i]:
-                    signature = ds[i]['snippet'].replace(' ', '')[:200]
-                else:
-                    signature = ds[i]['content'].replace(' ', '')[:200]
-                if signature not in snippet_set:
-                    doc_list.append(ds[i])
+                doc = ds[i]
+                text = doc.get('snippet') or doc.get('content') or ''
+                signature = text.replace(' ', '')[:200]
+                if signature.strip():
+                    if signature in snippet_set:
+                        continue
                     snippet_set.add(signature)
+                elif doc.get('url'):
+                    if doc['url'] in urls_without_snippets:
+                        continue
+                    urls_without_snippets.add(doc['url'])
+                doc_list.append(doc)
     return doc_list
 
 
